@@ -1,9 +1,10 @@
 # TinyRetroPad, translated
 
-The programs in this folder are a translation of **TinyRetroPad** at commit `42f4c6c`, a Windows text editor written in x86
+The programs in this repository are a translation of **TinyRetroPad** at commit `42f4c6c`, a Windows text editor written in x86
 assembly (`trpad.asm`), into Oroboros. TinyRetroPad is licensed under the Apache License, Version 2.0, whose text is
 [`LICENSE.TXT`](LICENSE.TXT) here, as TinyRetroPad ships it (its line endings made LF, as every file of this repository's).
-**This folder, with the changes made in translating it, is under that license, not under the repository's MIT license.**
+**This repository, with the changes made in translating it, is under that license.** It was kept in Oroboros's repository
+(`examples/trp/`) until 2026-12-21, whose history of these files it carries.
 
 The header of `trpad.asm`, as it stands there:
 
