@@ -1,6 +1,6 @@
 // TINYRETROPAD in J: the program. MainEntry (trpad.asm 1793–1980): the window's class, the window, the startup file, the messages.
 //
-//   build -target=windows -o trp.exe examples/trp/trp.oro
+//   oro build -target=windows -o trp.exe trp.oro
 use windows/winuser
 use windows/minwindef
 use windows/commdlg
