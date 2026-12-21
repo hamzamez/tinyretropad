@@ -6,9 +6,13 @@ Save dialogs, Find and Replace, Go To, a font chooser, printing, word wrap and a
 
 ## The tutorial
 
-[docs/](docs/00-start.md) teaches Windows programming by reading this program whole: twelve lessons on the message loop, the
-window procedure, menus and commands, files, dialogs and printing, with every line of the thirteen files quoted and checked
-against the file (`go run docs/check.go -cover docs/*.md`).
+**[Windows programming in Oroboros](https://hamzamez.github.io/tinyretropad/)** teaches Windows programming by reading this program whole: twelve lessons on the
+message loop, the window procedure, menus and commands, files, dialogs and printing, with every line of the thirteen files quoted
+and checked against the file. Read it there; its sources are in [docs/](docs/00-start.md), checked by
+`go run docs/check.go -cover docs/*.md`.
+
+The language itself is taught by [the Oroboros book](https://hamzamez.github.io/Oroboros/), which each lesson links to where it
+leans on a chapter.
 
 ## Build
 

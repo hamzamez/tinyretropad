@@ -1,7 +1,8 @@
 # The tutorial
 
 Windows programming in Oroboros, taught by reading this repository's editor whole: thirteen pages,
-[Before you start](00-start.md) and twelve lessons. Start there.
+[Before you start](00-start.md) and twelve lessons. It is published at
+**[hamzamez.github.io/tinyretropad](https://hamzamez.github.io/tinyretropad/)**.
 
 | | |
 |---|---|
