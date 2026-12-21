@@ -68,6 +68,28 @@ Here `s.edit` is `'none` until the `wm_create` arm stores a `'some`. Every use o
 that must say what happens in both situations, and a use that forgets the `'none` arm does not
 compile.
 
+Here is the mistake in six lines. `CreateWindowExA` answers a window or nothing, and the program
+uses the answer as if it were a window:
+
+<!-- file docs/code/no-option.oro -->
+```oro
+use windows/winuser
+
+export fn main() {
+    w = winuser.CreateWindowExA(0, "STATIC", "", 2^31, 0, 0, 10, 10, 'none, 'none, 'none, 'none)
+    ignore(winuser.SetWindowTextA(w, "hello"))
+}
+```
+
+<!-- build windows docs/code/no-option.oro -->
+```
+oro: main, line 5: in argument 1 of `windows/winuser`.SetWindowTextA: the argument is a value of Option, a variant, but `windows/windef`.HWND is required here: take it apart with `case … { 'some(x) -> …; 'none -> … }`
+```
+
+In C the same line compiles. If the window was not created, `w` is zero, and the call fails
+quietly or does something to the wrong window. Here the answer has to be opened with `case`
+before the window inside it can be used, and opening it means writing the `'none` arm.
+
 ## 3.3 Creating the parts
 
 When the window is made, Windows sends `wm_create`, and `step` calls this:

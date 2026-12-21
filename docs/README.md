@@ -7,7 +7,7 @@ Windows programming in Oroboros, taught by reading this repository's editor whol
 | | |
 |---|---|
 | `00-start.md` … `12-found.md` | the lessons, plain Markdown |
-| `code/` | five small programs the lessons show being refused, four of them a classic Windows mistake |
+| `code/` | six small programs the lessons show being refused, five of them a classic Windows mistake |
 | `check.go` | the checker: every block of code in a lesson against the file it quotes |
 | `site/` | the lessons as a website (VitePress), published by `.github/workflows/tutorial.yml` |
 

@@ -1,0 +1,6 @@
+use windows/winuser
+
+export fn main() {
+    w = winuser.CreateWindowExA(0, "STATIC", "", 2^31, 0, 0, 10, 10, 'none, 'none, 'none, 'none)
+    ignore(winuser.SetWindowTextA(w, "hello"))
+}
