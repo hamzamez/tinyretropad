@@ -4,6 +4,12 @@ A Notepad-style text editor for Windows, written in [Oroboros](https://github.co
 Save dialogs, Find and Replace, Go To, a font chooser, printing, word wrap and a status line. It is a translation of
 [TinyRetroPad](https://github.com/plummersSoftwareLLC/TinyRetroPad), an editor written in x86 assembly (see [NOTICE.md](NOTICE.md)).
 
+## The tutorial
+
+[docs/](docs/00-start.md) teaches Windows programming by reading this program whole: twelve lessons on the message loop, the
+window procedure, menus and commands, files, dialogs and printing, with every line of the thirteen files quoted and checked
+against the file (`go run docs/check.go -cover docs/*.md`).
+
 ## Build
 
 You need Go 1.26 or newer for the compiler, and LLVM (`clang`, `lld-link`) for a Windows build:

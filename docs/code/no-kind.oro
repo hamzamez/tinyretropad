@@ -1,0 +1,9 @@
+use windows/winuser
+use windows/richedit
+
+export fn main() {
+    case winuser.CreateWindowExA(0, "STATIC", "", 2^31, 0, 0, 10, 10, 'none, 'none, 'none, 'none) {
+        'some(w) -> ignore(richedit.SetSel(w, 0, -1))
+        'none -> ()
+    }
+}

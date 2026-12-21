@@ -1,0 +1,16 @@
+use windows/winuser
+use windows/windef
+use windows/minwindef
+
+fn step(h ∈ windef.HWND, m ∈ minwindef.UINT, w ∈ minwindef.WPARAM, l ∈ minwindef.LPARAM) (minwindef.LRESULT) where winuser.message(m, w, l) {
+    case {
+        m == 5 -> { n = winuser.Notify(m, w, l); n.code }
+        else -> winuser.DefWindowProcA(h, m, w, l)
+    }
+}
+
+export fn main() {
+    wc = record { style : 0, lpfnWndProc : fn(h, m, w, l) { step(h, m, w, l) }, cbClsExtra : 0, cbWndExtra : 0,
+        hInstance : 'none, hIcon : 'none, hCursor : 'none, hbrBackground : 'none, lpszClassName : "Lesson" }
+    ignore(winuser.RegisterClassA(wc))
+}
