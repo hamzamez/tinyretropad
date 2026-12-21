@@ -27,6 +27,9 @@ oro build -target=windows -o trpad.exe trp.oro
 | `font.oro`, `printing.oro` | the font chooser, and printing in pages |
 | `menus.oro`, `status.oro`, `title.oro` | the menu's states, the status line, the window's title |
 
+Two pieces stand alone, each a program of its own in `pieces/`: `save.oro`, SaveFile and LoadStartupFile on a hidden window, and
+`status.oro`, UpdateStatus's "Ln L, Col C" from a Rich Edit control.
+
 ## License
 
 Apache License 2.0, as TinyRetroPad: [LICENSE.TXT](LICENSE.TXT), [NOTICE.md](NOTICE.md).
