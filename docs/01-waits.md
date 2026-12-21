@@ -61,6 +61,47 @@ handle, only the loading, so both arms give a number that `ignore` throws away.
 (Rich Edit first shipped with Windows 95, in a file called `riched32.dll`. The one loaded here
 is its fourth generation, which arrived with Windows XP. Lesson 3 creates the control.)
 
+### Why `ignore` is everywhere
+
+That was the first `ignore`, and the editor has about eighty. The reason is Windows, not the
+language. Nearly every Windows function answers something: a yes-or-no for "did it work", a
+count, the setting that was there before. C lets a program drop an answer without a word, and
+most C programs drop most of them. Nobody checks whether moving a window succeeded.
+
+Here an answer is a value, and a value does not vanish where it matters. The two sides of a
+choice, for one, must give the same kind of thing:
+
+<!-- file docs/code/no-ignore.oro -->
+```oro
+use windows/winuser
+use windows/windef
+
+fn show(b ∈ windef.HWND, on ∈ Bool) () {
+    if on { winuser.ShowWindow(b, 5) } else { () }
+}
+
+export fn main() {
+    case winuser.CreateWindowExA(0, "STATIC", "", 2^31, 0, 0, 10, 10, 'none, 'none, 'none, 'none) {
+        'some(w) -> show(w, winuser.GetKeyState(17) < 0)
+        'none -> ()
+    }
+}
+```
+
+<!-- build windows docs/code/no-ignore.oro -->
+```
+oro: main, line 5: one arm of a choice gives the unit () and another a value: 1 = {()} is disjoint from every other set
+```
+
+`ShowWindow` answers a number, and the other side answers nothing, which is written `()`.
+`ignore(e)` runs `e` and gives nothing, so `if on { ignore(winuser.ShowWindow(b, 5)) }` is
+accepted. Where a call stands alone as a statement the compiler does not insist, and this
+program writes `ignore` there too, as its habit.
+
+So `ignore` says in the source what C leaves unsaid: *this call answered, and I chose not to
+look*. It also makes those choices easy to find. Search the editor for `ignore(` and you have
+the list of every place it does not check whether Windows did what it was asked.
+
 ## 1.3 What the program remembers
 
 <!-- part trp.oro -->

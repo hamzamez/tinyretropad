@@ -1,0 +1,13 @@
+use windows/winuser
+use windows/windef
+
+fn show(b ∈ windef.HWND, on ∈ Bool) () {
+    if on { winuser.ShowWindow(b, 5) } else { () }
+}
+
+export fn main() {
+    case winuser.CreateWindowExA(0, "STATIC", "", 2^31, 0, 0, 10, 10, 'none, 'none, 'none, 'none) {
+        'some(w) -> show(w, winuser.GetKeyState(17) < 0)
+        'none -> ()
+    }
+}
