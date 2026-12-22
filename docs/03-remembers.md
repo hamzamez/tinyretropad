@@ -189,9 +189,6 @@ any message to any window.
 ```oro
     pub set RICHEDIT = host "RICHEDIT__*"
     pub fn window(w ∈ RICHEDIT) (windef.HWND) pure { host expr "getelementptr i8, ${w}, i64 0" }
-    pub fn Create(xs ∈ minwindef.DWORD, t ∈ String, s ∈ minwindef.DWORD, x ∈ minwindef.INT, y ∈ minwindef.INT, cx ∈ minwindef.INT, cy ∈ minwindef.INT, p ∈ Option(windef.HWND)) (r ∈ Option(RICHEDIT)) where nulfree(t) {
-        host expr call CreateWindowExA(xs, "RICHEDIT50W", t, s, x, y, cx, cy, p, NULL, NULL, NULL) stdcall lib "user32" niche NULL
-    }
 ```
 
 `RICHEDIT` is a set of its own. The only way to get a member is `richedit.Create`, which creates
