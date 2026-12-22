@@ -26,8 +26,9 @@ answers were "yes, that is fine". These were not.
 | Replace All does not end when the replacement contains the text sought, for some texts | it stops at 10,000 replacements | 8 |
 | Printing repeats a page forever if the control reports no progress | no progress means the document is finished | 10 |
 | The text area is created without `ES_NOHIDESEL`, so by Windows' default a match found from the Find dialog is selected and not highlighted | the control is created with it | 8 |
+| A search always goes down, whichever of *Up* and *Down* the Find dialog has chosen | the search follows the dialog | 8 |
 
-Nine places, in 2,686 lines written by a careful programmer. Look at what kind of thing they
+Ten places, in 2,686 lines written by a careful programmer. Look at what kind of thing they
 are. Not one is a wrong calculation. Each is a case the author did not think of: the user
 pressed Cancel, the disk was full, the buffer was exactly full, the other program answered
 something odd.

@@ -194,12 +194,17 @@ Then *Replace All*, *Replace* or plain *Find Next*, by which bit is set.
 
 <!-- part find.oro -->
 ```oro
-// DoFindNext: the next match after the selection, selected and scrolled to; false where there is none.
+// DoFindNext: the next match in the dialog's direction, selected and scrolled to; false where there is none. Down, it is sought from
+// the selection's end to the text's end; up, from the selection's start back to the text's start (EM_FINDTEXTEX searches backward where
+// FR_DOWN is not set, its range's start then at or after its end).
 pub fn find_next(edit ∈ richedit.RICHEDIT, flags ∈ 0..2^32-1, what ∈ Array(0..255)) (Bool) where len(what) == cap {
     (sel, g) = richedit.ExGetSel(edit)
     ignore(g)
+    down = flags & fr_down != 0
+    from = if down { sel.cpMax } else { sel.cpMin }
+    to = if down { 0 - 1 } else { 0 }
     // the text in UTF-16, its zero pair at its end, is the target's to make (richedit.find)
-    (at, found) = richedit.find(edit, (flags & fr_matchcase) + fr_down, record { cpMin : sel.cpMax, cpMax : 0 - 1 }, ended(what))
+    (at, found) = richedit.find(edit, flags & (fr_matchcase + fr_down), record { cpMin : from, cpMax : to }, ended(what))
     if at < 0 { false } else {
         ignore(richedit.ExSetSel(edit, found))
         ignore(richedit.ScrollCaret(edit))
@@ -209,10 +214,26 @@ pub fn find_next(edit ∈ richedit.RICHEDIT, flags ∈ 0..2^32-1, what ∈ Array
 ```
 
 The edit control does the searching. `ExGetSel` asks where the selection is, as a pair of
-positions. `richedit.find` asks the control to search from the end of the selection to the end
-of the text (−1 again means "the end"), for the text in the buffer, with the user's "match case"
-setting. It answers the position of the match, or a negative number for "not found", and the
-range the match covers.
+positions, its start and its end.
+
+Then the direction. The Find dialog has two buttons, *Up* and *Down*, and it reports the choice
+as one bit of the flags, `fr_down`. Searching down, the program asks the control to look from
+the *end* of the selection to the end of the text, which the control spells −1. Searching up, it
+asks from the *start* of the selection back to position 0. Starting at the far edge of the
+selection either way is what makes a second press move on: the current match is a selection, and
+the search begins just past it, in the direction of travel.
+
+`richedit.find` is given the two bits the control understands, "match case" and "down"
+(`flags & (fr_matchcase + fr_down)` keeps those two and drops the rest), the range, and the text
+in the buffer. Without the "down" bit a Rich Edit control searches backward, from the range's
+start toward its end, which is why the upward range is written with the larger position first.
+The call answers the position of the match, or a negative number for "not found", and the range
+the match covers.
+
+TinyRetroPad's routine does not look at the direction. It sets "down" itself, and always searches
+from the selection's end to the end of the text, so in the original the *Up* button does nothing
+and a search that has reached the last match stays there. This is the tenth place the translation
+answers differently (lesson 12).
 
 If there is a match, the function selects it and scrolls so that it is visible. Selecting is how
 an editor *shows* a match: the highlighted text is the answer.
@@ -268,10 +289,11 @@ pub fn replace_all(edit ∈ richedit.RICHEDIT, flags ∈ 0..2^32-1, what ∈ Arr
     where len(what) == cap && len(put) == cap
 {
     text = ended(put)
+    down = (flags & fr_matchcase) + fr_down
     ignore(richedit.ExSetSel(edit, record { cpMin : 0, cpMax : 0 }))
     loop n = 0 {
         n >= 10000 -> n
-        find_next(edit, flags, what) -> {
+        find_next(edit, down, what) -> {
             ignore(richedit.ReplaceSel(edit, 1, text))
             again(n + 1)
         }
@@ -281,7 +303,8 @@ pub fn replace_all(edit ∈ richedit.RICHEDIT, flags ∈ 0..2^32-1, what ∈ Arr
 ```
 
 *Replace All* moves the caret to the very start, then finds and replaces until nothing is found,
-counting as it goes.
+counting as it goes. It searches downward whatever the dialog last said, which is what `down`
+on its second line is for: the match-case bit kept, and the direction set.
 
 Look at the first arm: `n >= 10000 -> n`. The loop stops after ten thousand replacements, and
 this is not a limit of convenience. Think about replacing `a` with `aa`. The search finds an

@@ -8,7 +8,8 @@
 //
 // Where it differs from TinyRetroPad: the buffer's last byte is 0 whatever the dialog wrote, which its 128 bytes and
 // wFindWhatLen already promise and the program shows; and ReplaceAll stops at 10,000 replacements, where TinyRetroPad's
-// loop does not end when the text it writes holds the text it seeks before the caret it leaves.
+// loop does not end when the text it writes holds the text it seeks before the caret it leaves; and a search goes the way
+// the dialog's Up and Down say, where TinyRetroPad's goes down whichever is chosen.
 use windows/commdlg
 use windows/richedit
 use windows/windef
@@ -29,12 +30,17 @@ pub fn ended(t ∈ Array(0..255)) (r ∈ Array(0..255)) where len(t) == cap ensu
     b
 }
 
-// DoFindNext: the next match after the selection, selected and scrolled to; false where there is none.
+// DoFindNext: the next match in the dialog's direction, selected and scrolled to; false where there is none. Down, it is sought from
+// the selection's end to the text's end; up, from the selection's start back to the text's start (EM_FINDTEXTEX searches backward where
+// FR_DOWN is not set, its range's start then at or after its end).
 pub fn find_next(edit ∈ richedit.RICHEDIT, flags ∈ 0..2^32-1, what ∈ Array(0..255)) (Bool) where len(what) == cap {
     (sel, g) = richedit.ExGetSel(edit)
     ignore(g)
+    down = flags & fr_down != 0
+    from = if down { sel.cpMax } else { sel.cpMin }
+    to = if down { 0 - 1 } else { 0 }
     // the text in UTF-16, its zero pair at its end, is the target's to make (richedit.find)
-    (at, found) = richedit.find(edit, (flags & fr_matchcase) + fr_down, record { cpMin : sel.cpMax, cpMax : 0 - 1 }, ended(what))
+    (at, found) = richedit.find(edit, flags & (fr_matchcase + fr_down), record { cpMin : from, cpMax : to }, ended(what))
     if at < 0 { false } else {
         ignore(richedit.ExSetSel(edit, found))
         ignore(richedit.ScrollCaret(edit))
@@ -56,10 +62,11 @@ pub fn replace_all(edit ∈ richedit.RICHEDIT, flags ∈ 0..2^32-1, what ∈ Arr
     where len(what) == cap && len(put) == cap
 {
     text = ended(put)
+    down = (flags & fr_matchcase) + fr_down
     ignore(richedit.ExSetSel(edit, record { cpMin : 0, cpMax : 0 }))
     loop n = 0 {
         n >= 10000 -> n
-        find_next(edit, flags, what) -> {
+        find_next(edit, down, what) -> {
             ignore(richedit.ReplaceSel(edit, 1, text))
             again(n + 1)
         }
