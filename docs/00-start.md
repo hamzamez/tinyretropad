@@ -40,7 +40,7 @@ Here are the two programs side by side:
 |---|---|---|
 | written in | x86 assembly, one file | Oroboros, thirteen files |
 | lines | 2,686 | 1,091 |
-| the executable | about 2,500 bytes, compressed by its linker | 33,280 bytes, not compressed |
+| the executable | about 2,500 bytes, compressed by its linker | about 33,000 bytes, not compressed |
 | built as | a 32-bit program | a 32-bit or a 64-bit program, from one source |
 | what is checked before it runs | that it assembles | every claim in these lessons |
 
