@@ -140,6 +140,7 @@ so only while `s.find` is `'some`.
 use windows/commdlg
 use windows/richedit
 use windows/windef
+use windows/winuser
 ```
 
 <!-- part find.oro -->
@@ -192,51 +193,101 @@ Then *Replace All*, *Replace* or plain *Find Next*, by which bit is set.
 
 ## 8.5 Finding
 
+The edit control does the searching. The program's part is to say where to look, and what to do
+when nothing is there. It is three small functions.
+
 <!-- part find.oro -->
 ```oro
-// DoFindNext: the next match in the dialog's direction, selected and scrolled to; false where there is none. Down, it is sought from
-// the selection's end to the text's end; up, from the selection's start back to the text's start (EM_FINDTEXTEX searches backward where
-// FR_DOWN is not set, its range's start then at or after its end).
-pub fn find_next(edit ∈ richedit.RICHEDIT, flags ∈ 0..2^32-1, what ∈ Array(0..255)) (Bool) where len(what) == cap {
+// one search of the control in the flags' direction, from one position toward another: the match's range, or 'none
+fn seek(edit ∈ richedit.RICHEDIT, how ∈ 0..2^32-1, from ∈ -2^31..2^31-1, to ∈ -1..0, what ∈ Array(0..255)) (Option(richedit.CHARRANGE))
+    where len(what) == cap
+{
+    // the text in UTF-16, its zero pair at its end, is the target's to make (richedit.find)
+    (at, found) = richedit.find(edit, how, record { cpMin : from, cpMax : to }, ended(what))
+    if at < 0 { 'none } else { 'some(found) }
+}
+```
+
+One question to the control: *is this text between these two positions?* `richedit.find` answers
+the position of the match, or a negative number for "not found", and the range the match covers.
+`seek` turns that pair into one value, a range or nothing, which is the shape lesson 6 gave the
+file dialogs and for the same reason: after "not found" there is no range to misuse.
+
+`ended(what)` is lesson 5's function: the buffer with a 0 stored in its last byte. Windows
+promises that the text it wrote into the buffer ends in a 0. The program does not pass the
+buffer on until it has made that true itself.
+
+<!-- part find.oro -->
+```oro
+// the next match in the flags' direction, selected and scrolled to; false where there is none. Down, it is sought from the selection's
+// end to the text's end; up, from the selection's start back to the text's start (EM_FINDTEXTEX searches backward where FR_DOWN is not
+// set, its range's start then at or after its end). Where `wraps` and nothing was found, it is sought once more from the far end of the
+// text, the whole of it: the text's length is at or past its last position, which the control takes for its end.
+fn search(edit ∈ richedit.RICHEDIT, flags ∈ 0..2^32-1, what ∈ Array(0..255), wraps ∈ Bool) (Bool) where len(what) == cap {
     (sel, g) = richedit.ExGetSel(edit)
     ignore(g)
     down = flags & fr_down != 0
-    from = if down { sel.cpMax } else { sel.cpMin }
+    how = flags & (fr_matchcase + fr_down)
     to = if down { 0 - 1 } else { 0 }
-    // the text in UTF-16, its zero pair at its end, is the target's to make (richedit.find)
-    (at, found) = richedit.find(edit, flags & (fr_matchcase + fr_down), record { cpMin : from, cpMax : to }, ended(what))
-    if at < 0 { false } else {
-        ignore(richedit.ExSetSel(edit, found))
-        ignore(richedit.ScrollCaret(edit))
-        true
+    n = winuser.GetTextLength(richedit.window(edit))
+    far = if down { 0 } else if n < 0 || n > 2^31 - 1 { 2^31 - 1 } else { n }
+    first = seek(edit, how, if down { sel.cpMax } else { sel.cpMin }, to, what)
+    match = case first {
+        'some(m) -> 'some(m)
+        'none -> if wraps { seek(edit, how, far, to, what) } else { 'none }
+    }
+    case match {
+        'some(m) -> {
+            ignore(richedit.ExSetSel(edit, m))
+            ignore(richedit.ScrollCaret(edit))
+            true
+        }
+        'none -> false
     }
 }
 ```
 
-The edit control does the searching. `ExGetSel` asks where the selection is, as a pair of
-positions, its start and its end.
+Read it in four steps.
 
-Then the direction. The Find dialog has two buttons, *Up* and *Down*, and it reports the choice
-as one bit of the flags, `fr_down`. Searching down, the program asks the control to look from
-the *end* of the selection to the end of the text, which the control spells −1. Searching up, it
-asks from the *start* of the selection back to position 0. Starting at the far edge of the
-selection either way is what makes a second press move on: the current match is a selection, and
-the search begins just past it, in the direction of travel.
+**Where is the selection?** `ExGetSel` answers a pair of positions, its start and its end.
 
-`richedit.find` is given the two bits the control understands, "match case" and "down"
-(`flags & (fr_matchcase + fr_down)` keeps those two and drops the rest), the range, and the text
-in the buffer. Without the "down" bit a Rich Edit control searches backward, from the range's
-start toward its end, which is why the upward range is written with the larger position first.
-The call answers the position of the match, or a negative number for "not found", and the range
-the match covers.
+**Which way?** The Find dialog has two buttons, *Up* and *Down*, and reports the choice as one
+bit of the flags, `fr_down`. `how` keeps the two bits the control understands, "match case" and
+"down", and drops the rest. Without the "down" bit a Rich Edit control searches backward, from
+the range's first position toward its second, so an upward range is written with the larger
+position first.
 
-TinyRetroPad's routine does not look at the direction. It sets "down" itself, and always searches
-from the selection's end to the end of the text, so in the original the *Up* button does nothing
-and a search that has reached the last match stays there. This is the tenth place the translation
-answers differently (lesson 12).
+**From where?** Searching down, from the *end* of the selection to the end of the text, which
+the control spells −1. Searching up, from the *start* of the selection back to position 0.
+Starting at the far edge of the selection is what makes a second press move on: the current
+match is the selection, and the search begins just past it, in the direction of travel.
+
+**And if nothing is there?** Then, where `wraps` is true, the search is made once more from the
+far end of the text: from position 0 when going down, from the text's end when going up. That is
+*wrapping around*. The first search covered everything ahead of the selection, and the second
+covers the whole text, so together they miss nothing, and if the text holds the word at all, it
+is found. For the text's end the program asks the control how long its text is. That count can
+be a little more than the last position, since it counts a line's end as two characters where
+the control's positions count one, and the control takes any position past its end for its end.
+The count is tested before it is used, as every number from a control is.
 
 If there is a match, the function selects it and scrolls so that it is visible. Selecting is how
 an editor *shows* a match: the highlighted text is the answer.
+
+<!-- part find.oro -->
+```oro
+// DoFindNext: the next match in the dialog's direction, round the text's end to its other end where there is none before it.
+pub fn find_next(edit ∈ richedit.RICHEDIT, flags ∈ 0..2^32-1, what ∈ Array(0..255)) (Bool) where len(what) == cap {
+    search(edit, flags, what, true)
+}
+```
+
+What the Find dialog, the menu and F3 all call: a search that wraps.
+
+TinyRetroPad's routine does neither thing. It sets "down" itself, whatever the dialog says, and
+searches once, from the selection's end to the end of the text. So in the original the *Up*
+button does nothing, and a search that has reached the last match stays there. These are the
+tenth and eleventh places the translation answers differently (lesson 12).
 
 There is a catch, and it is easy to miss because the code above is right. An edit control hides
 its selection whenever it does not have the keyboard. That is Windows' default, and a sensible
@@ -245,10 +296,6 @@ while you press *Find Next*, the keyboard belongs to the Find dialog. So the mat
 the text scrolls to it, and nothing is highlighted. The control is told otherwise by one bit of
 its style, `ES_NOHIDESEL`, "do not hide the selection", which is the seventh style in lesson 3's
 `edit_style`. TinyRetroPad's control is created without it.
-
-`ended(what)` is lesson 5's function: the buffer with a 0 stored in its last byte. Windows
-promises that the text it wrote into the buffer ends in a 0. The program does not pass the
-buffer on until it has made that true itself.
 
 Find Next on the menu, and F3, go to the same function without the dialog:
 
@@ -293,7 +340,7 @@ pub fn replace_all(edit ∈ richedit.RICHEDIT, flags ∈ 0..2^32-1, what ∈ Arr
     ignore(richedit.ExSetSel(edit, record { cpMin : 0, cpMax : 0 }))
     loop n = 0 {
         n >= 10000 -> n
-        find_next(edit, down, what) -> {
+        search(edit, down, what, false) -> {
             ignore(richedit.ReplaceSel(edit, 1, text))
             again(n + 1)
         }
@@ -304,7 +351,9 @@ pub fn replace_all(edit ∈ richedit.RICHEDIT, flags ∈ 0..2^32-1, what ∈ Arr
 
 *Replace All* moves the caret to the very start, then finds and replaces until nothing is found,
 counting as it goes. It searches downward whatever the dialog last said, which is what `down`
-on its second line is for: the match-case bit kept, and the direction set.
+on its second line is for: the match-case bit kept, and the direction set. And it calls `search`
+with `wraps` false. A Replace All that wrapped would come round to the top and meet its own
+replacements: change `cat` to `cats`, and the second time round every `cats` holds a `cat`.
 
 Look at the first arm: `n >= 10000 -> n`. The loop stops after ten thousand replacements, and
 this is not a limit of convenience. Think about replacing `a` with `aa`. The search finds an

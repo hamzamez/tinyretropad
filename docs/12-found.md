@@ -27,8 +27,9 @@ answers were "yes, that is fine". These were not.
 | Printing repeats a page forever if the control reports no progress | no progress means the document is finished | 10 |
 | The text area is created without `ES_NOHIDESEL`, so by Windows' default a match found from the Find dialog is selected and not highlighted | the control is created with it | 8 |
 | A search always goes down, whichever of *Up* and *Down* the Find dialog has chosen | the search follows the dialog | 8 |
+| A search that has reached the last match stays there | the search goes round to the other end of the text | 8 |
 
-Ten places, in 2,686 lines written by a careful programmer. Look at what kind of thing they
+Eleven places, in 2,686 lines written by a careful programmer. Look at what kind of thing they
 are. Not one is a wrong calculation. Each is a case the author did not think of: the user
 pressed Cancel, the disk was full, the buffer was exactly full, the other program answered
 something odd.
