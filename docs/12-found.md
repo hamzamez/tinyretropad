@@ -25,8 +25,9 @@ answers were "yes, that is fine". These were not.
 | A file of 4 GB or more is read as if it were its size's low 32 bits | it is not opened | 6 |
 | Replace All does not end when the replacement contains the text sought, for some texts | it stops at 10,000 replacements | 8 |
 | Printing repeats a page forever if the control reports no progress | no progress means the document is finished | 10 |
+| The text area is created without `ES_NOHIDESEL`, so by Windows' default a match found from the Find dialog is selected and not highlighted | the control is created with it | 8 |
 
-Eight places, in 2,686 lines written by a careful programmer. Look at what kind of thing they
+Nine places, in 2,686 lines written by a careful programmer. Look at what kind of thing they
 are. Not one is a wrong calculation. Each is a case the author did not think of: the user
 pressed Cancel, the disk was full, the buffer was exactly full, the other program answered
 something odd.

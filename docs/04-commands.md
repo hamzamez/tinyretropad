@@ -256,7 +256,7 @@ pub fn command(s ∈ State inout, fr ∈ commdlg.FINDREPLACEA inout, h ∈ winde
             caret_shown(s)
         }
         id == menus.cmd_about -> ignore(winuser.MessageBoxA('some(h), "TinyRetroPad - tiny notepad-style editor", "TinyRetroPad", 64))
-        id == menus.cmd_help -> ignore(shellapi.ShellExecuteA('none, "open", "https://github.com/davepl", "", "", 1))
+        id == menus.cmd_help -> ignore(shellapi.ShellExecuteA('none, "open", "https://hamzamez.github.io/tinyretropad/", "", "", 1))
         else -> ()
     }
 }
@@ -291,6 +291,7 @@ control must grow or shrink by 20 pixels (lesson 3).
 chosen by the number 64, the blue *i*.
 
 **View Help** asks the Windows shell to open a web address, as if the user had clicked a link.
+The address is this tutorial's. (TinyRetroPad's own opens its author's page.)
 
 Three commands are worth reading in full.
 

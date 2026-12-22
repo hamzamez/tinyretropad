@@ -145,9 +145,9 @@ en_change = 768
 
 <!-- part window.oro -->
 ```oro
-// WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | ES_MULTILINE | ES_AUTOVSCROLL, WS_CHILD | WS_VISIBLE, WS_EX_STATICEDGE,
+// WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | ES_MULTILINE | ES_AUTOVSCROLL | ES_NOHIDESEL, WS_CHILD | WS_VISIBLE, WS_EX_STATICEDGE,
 // WS_OVERLAPPEDWINDOW | WS_VISIBLE, CW_USEDEFAULT and SWP_NOZORDER
-edit_style = 1352663108
+edit_style = 1352663364
 child_visible = 1342177280
 static_edge = 131072
 pub overlapped_visible = 282001408
@@ -156,10 +156,12 @@ no_zorder = 4
 ```
 
 Windows' styles are bits, and a style is several of them added together. `edit_style`,
-1352663108, is six: the window is a child, it is visible, it has a border, it has a vertical
-scroll bar, it holds many lines, and it scrolls down as you type past the bottom. In C you would
-write `WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | ES_MULTILINE | ES_AUTOVSCROLL` and the
-compiler would add them up. Here the sum is written out, with the names in the comment above it.
+1352663364, is seven: the window is a child, it is visible, it has a border, it has a vertical
+scroll bar, it holds many lines, it scrolls down as you type past the bottom, and it goes on
+showing its selection when the keyboard is elsewhere. In C you would write
+`WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | ES_MULTILINE | ES_AUTOVSCROLL | ES_NOHIDESEL`
+and the compiler would add them up. Here the sum is written out, with the names in the comment
+above it. The last of the seven is there for the Find dialog, and lesson 8 says why.
 
 `use_default` deserves a second look: −2147483648. Windows' "you choose" value for a position is
 `CW_USEDEFAULT`, defined as the bit pattern 0x80000000, and read as a signed 32-bit integer that

@@ -217,6 +217,14 @@ range the match covers.
 If there is a match, the function selects it and scrolls so that it is visible. Selecting is how
 an editor *shows* a match: the highlighted text is the answer.
 
+There is a catch, and it is easy to miss because the code above is right. An edit control hides
+its selection whenever it does not have the keyboard. That is Windows' default, and a sensible
+one: in a form with ten fields, only the one you are typing in should show a highlight. But
+while you press *Find Next*, the keyboard belongs to the Find dialog. So the match is selected,
+the text scrolls to it, and nothing is highlighted. The control is told otherwise by one bit of
+its style, `ES_NOHIDESEL`, "do not hide the selection", which is the seventh style in lesson 3's
+`edit_style`. TinyRetroPad's control is created without it.
+
 `ended(what)` is lesson 5's function: the buffer with a 0 stored in its last byte. Windows
 promises that the text it wrote into the buffer ends in a 0. The program does not pass the
 buffer on until it has made that true itself.

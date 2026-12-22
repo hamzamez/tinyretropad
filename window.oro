@@ -6,8 +6,9 @@
 // and of the document (path, dirty). The document's commands are Kleisli's over 1 + _ (document.oro), so a command that says no leaves it.
 // The accelerators are a partial function from keys to commands, and a command is one message, whoever sends it.
 //
-// Where it differs from TinyRetroPad: a save clears the document's mark; a file whose name is as long as the buffer is not opened; and the
-// process ends by returning from main.
+// Where it differs from TinyRetroPad: a save clears the document's mark; a file whose name is as long as the buffer is not opened; the
+// process ends by returning from main; the edit control shows its selection without the focus (ES_NOHIDESEL), so a match found from the
+// Find dialog is seen; and View Help opens this translation's tutorial.
 use windows/winuser
 use windows/windef
 use windows/minwindef
@@ -48,9 +49,9 @@ en_msgfilter = 1792
 en_selchange = 1794
 en_change = 768
 
-// WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | ES_MULTILINE | ES_AUTOVSCROLL, WS_CHILD | WS_VISIBLE, WS_EX_STATICEDGE,
+// WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | ES_MULTILINE | ES_AUTOVSCROLL | ES_NOHIDESEL, WS_CHILD | WS_VISIBLE, WS_EX_STATICEDGE,
 // WS_OVERLAPPEDWINDOW | WS_VISIBLE, CW_USEDEFAULT and SWP_NOZORDER
-edit_style = 1352663108
+edit_style = 1352663364
 child_visible = 1342177280
 static_edge = 131072
 pub overlapped_visible = 282001408
@@ -210,7 +211,7 @@ pub fn command(s ∈ State inout, fr ∈ commdlg.FINDREPLACEA inout, h ∈ winde
             caret_shown(s)
         }
         id == menus.cmd_about -> ignore(winuser.MessageBoxA('some(h), "TinyRetroPad - tiny notepad-style editor", "TinyRetroPad", 64))
-        id == menus.cmd_help -> ignore(shellapi.ShellExecuteA('none, "open", "https://github.com/davepl", "", "", 1))
+        id == menus.cmd_help -> ignore(shellapi.ShellExecuteA('none, "open", "https://hamzamez.github.io/tinyretropad/", "", "", 1))
         else -> ()
     }
 }
