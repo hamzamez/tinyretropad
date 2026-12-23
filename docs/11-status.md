@@ -157,7 +157,7 @@ export fn main() {
 
 <!-- build windows docs/code/no-notify.oro -->
 ```
-oro: main, line 15: the `windows/winuser`.WNDPROC at its field: oro-main~1~cb: `windows/winuser`.Notify's `where` is false at a call: `windows/winuser`.Notify requires m == 78, which does not hold
+oro: main, line 15: the `windows/winuser`.WNDPROC at its field: oro-main~1~cb, line 7: `windows/winuser`.Notify's `where` is false at a call: `windows/winuser`.Notify requires m == 78, which does not hold
 ```
 
 Message 5 is `WM_SIZE`, whose `l` is a width and a height packed together (lesson 2). Reading a

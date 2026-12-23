@@ -34,15 +34,16 @@ would be writing into memory the program had already given up and reused for som
 That bug is easy to write in C and miserable to find: the program works until the stack happens
 to be laid out differently.
 
-The compiler's description of `FindTextA` says what the function does with its argument, in one
-word at the end of the parameter:
+The compiler's description of `FindTextA` says what the function does with its argument:
 
 <!-- lib targets/win32/commdlg.oro -->
 ```oro
-    pub fn FindTextA(fr ∈ FINDREPLACEA inout kept) (r ∈ Option(windef.HWND)) { host expr call FindTextA stdcall lib "comdlg32" niche NULL }
+    pub fn FindTextA(fr ∈ FINDREPLACEA inout) (r ∈ Option(windef.HWND)) where fr ↦ _ { host expr call FindTextA stdcall lib "comdlg32" niche NULL }
 ```
 
-`inout`: the function writes the struct. `kept`: it holds on to the struct's address after it
+`inout`: the function writes the struct. `where fr ↦ _`: the call *takes* the struct. `fr ↦ _`
+reads "`fr` holds something", and written after `where` it is what the caller hands over. Nothing
+in the header hands it back, so Windows still holds the struct's address after the function
 returns. And a program that passes a struct which will not live long enough is refused:
 
 <!-- file docs/code/no-kept.oro -->

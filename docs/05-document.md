@@ -55,7 +55,7 @@ export fn main() {
 
 <!-- build windows docs/code/no-zero.oro -->
 ```
-oro: main: `windows/fileapi`.CreateFileA's `where` is false at a call: `windows/fileapi`.CreateFileA requires ∃ i ∈ 0..len(p) - 1 : p(i) == 0, which does not hold
+oro: main, line 6: `windows/fileapi`.CreateFileA's `where` is false at a call: `windows/fileapi`.CreateFileA requires ∃ i ∈ 0..len(p) - 1 : p(i) == 0, which does not hold
 ```
 
 In C this compiles, and `CreateFileA` reads on past the fifth byte looking for the end of the

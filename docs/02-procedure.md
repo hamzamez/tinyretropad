@@ -179,7 +179,7 @@ supplies. The other is this:
 
 <!-- lib targets/win32/winuser.oro -->
 ```oro
-    pub spec message(m ∈ minwindef.UINT, w ∈ minwindef.WPARAM, l ∈ minwindef.LPARAM) (Bool)
+    pub fn message(m ∈ minwindef.UINT, w ∈ minwindef.WPARAM, l ∈ minwindef.LPARAM) (Bool)
     pub set WNDPROC = fn(h ∈ windef.HWND, m ∈ minwindef.UINT, w ∈ minwindef.WPARAM, l ∈ minwindef.LPARAM) (r ∈ minwindef.LRESULT) where message(m, w, l)
 ```
 
