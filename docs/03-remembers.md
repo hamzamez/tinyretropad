@@ -215,7 +215,7 @@ export fn main() {
 
 <!-- build windows docs/code/no-kind.oro -->
 ```
-oro: main, line 4: in argument 1 of `windows/richedit`.SetSel: a value is `windows/windef`.HWND, but `windows/richedit`.RICHEDIT is required here
+oro: main, line 6: in argument 1 of `windows/richedit`.SetSel: a value is `windows/windef`.HWND, but `windows/richedit`.RICHEDIT is required here
 ```
 
 The window is a `"STATIC"`, a label. It is a perfectly good window, and it is not a Rich Edit
