@@ -61,7 +61,7 @@ export fn main() { ask() }
 
 <!-- build windows docs/code/no-kept.oro -->
 ```
-oro: main, line 6: a host keeps the address of the struct it is given here, and the `var` is of a scope that runs more than once, or is not the entry point's: it takes a `var` of the entry point's own block, one for the whole run (ADR 0191)
+oro: ask, line 6: a host keeps the address of the struct it is given here, and the `var` is of a scope that runs more than once, or is not the entry point's: it takes a `var` of the entry point's own block, one for the whole run (ADR 0191)
 ```
 
 The struct was a `var` of `ask`, which ends. It must be a `var` of `main` itself, which lasts as

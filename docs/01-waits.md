@@ -90,7 +90,7 @@ export fn main() {
 
 <!-- build windows docs/code/no-ignore.oro -->
 ```
-oro: main, line 5: one arm of a choice gives Int and another (): no set holds both
+oro: show, line 5: one arm of a choice gives Int and another (): no set holds both
 ```
 
 `ShowWindow` answers a number, and the other side answers nothing, which is written `()`.
