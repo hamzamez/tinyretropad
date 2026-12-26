@@ -84,7 +84,10 @@ fn create(s ∈ State inout, h ∈ windef.HWND) () {
         }
         'none -> ()
     }
-    ignore(winuser.AppendMenuA(winuser.GetSystemMenu(h, 0), 0, menus.cmd_save, "&Save"))
+    case winuser.GetSystemMenu(h, 0) {
+        'some(system) -> ignore(winuser.AppendMenuA(system, 0, menus.cmd_save, "&Save"))
+        'none -> ()
+    }
     ignore(menus.create(h))
     s.bar := winuser.CreateWindowExA(static_edge, "STATIC", "", child_visible, 0, 0, 0, 0, 'some(h), 'none, 'none, 'none)
 }

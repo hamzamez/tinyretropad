@@ -110,20 +110,20 @@ or a separator. `(id, text) = items[i]` takes the pair apart. The loop is proven
 ```oro
 // CreateNotepadMenus: the window's menu bar.
 pub fn create(w ∈ windef.HWND) (Bool) {
-    bar = winuser.CreateMenu()
-    file = winuser.CreatePopupMenu()
+    expect 'some(bar) = winuser.CreateMenu() else "no menu"
+    expect 'some(file) = winuser.CreatePopupMenu() else "no menu"
     ignore(fill(file, file_menu))
     ignore(winuser.AppendPopupA(bar, file, "&File"))
-    edit = winuser.CreatePopupMenu()
+    expect 'some(edit) = winuser.CreatePopupMenu() else "no menu"
     ignore(fill(edit, edit_menu))
     ignore(winuser.AppendPopupA(bar, edit, "&Edit"))
-    format = winuser.CreatePopupMenu()
+    expect 'some(format) = winuser.CreatePopupMenu() else "no menu"
     ignore(fill(format, format_menu))
     ignore(winuser.AppendPopupA(bar, format, "F&ormat"))
-    view = winuser.CreatePopupMenu()
+    expect 'some(view) = winuser.CreatePopupMenu() else "no menu"
     ignore(fill(view, view_menu))
     ignore(winuser.AppendPopupA(bar, view, "&View"))
-    help = winuser.CreatePopupMenu()
+    expect 'some(help) = winuser.CreatePopupMenu() else "no menu"
     ignore(fill(help, help_menu))
     ignore(winuser.AppendPopupA(bar, help, "&Help"))
     winuser.SetMenu(w, 'some(bar)) != 0
@@ -134,13 +134,18 @@ A menu bar is a menu whose items are menus. `CreateMenu` makes the bar and `Crea
 makes each drop-down. `AppendPopupA` hangs a drop-down on the bar under a title, and `SetMenu`
 gives the finished bar to the window. Lesson 3's `create` called this function.
 
+Windows can fail to make a menu, when it has no room left for one, and says so with an empty
+handle. So each call answers an `Option`, and a menu is had only by saying what happens when there
+is none. `expect` says it in one line: take what is inside `'some`, or else end the program with
+these words.
+
 ## 4.3 The right-click menu
 
 <!-- part menus.oro -->
 ```oro
 // ShowContextMenu: the editing commands at the cursor, the chosen one sent to w as a command.
 pub fn show_context(w ∈ windef.HWND) (Bool) {
-    m = winuser.CreatePopupMenu()
+    expect 'some(m) = winuser.CreatePopupMenu() else "no menu"
     ignore(fill(m, context_menu))
     at = winuser.GetMessagePos()
     r = winuser.TrackPopupMenu(m, 0, at & 65535, at >> 16, 0, w, 'none)

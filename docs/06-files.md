@@ -354,7 +354,8 @@ fn load(path ∈ String) (Int) where nulfree(path) {
             }
             ignore(handleapi.CloseHandle(h))
             ignore(print.print_int(got))
-            (put, ok) = fileapi.WriteFile(processenv.GetStdHandle(4294967285), b[0:got])
+            expect 'some(out) = processenv.GetStdHandle(4294967285) else "no standard output"
+            (put, ok) = fileapi.WriteFile(out, b[0:got])
             ignore(put)
             ignore(ok)
             got
@@ -383,7 +384,9 @@ export fn main() {
 The window is of class `"STATIC"` with style 2³¹, which is a pop-up window that is *not* visible:
 it exists, it holds its text, and it never appears on the screen. `GetStdHandle(4294967285)` is
 the console's output handle (the number is −11 written as an unsigned 32-bit value, which is how
-Windows names it), and writing the file's bytes to it prints them.
+Windows names it), and writing the file's bytes to it prints them. A program with a window and
+no console may have no such handle, so the answer is an `Option`, and `expect` ends the program
+with those words where there is none.
 
 Run, it prints the bytes written, the bytes read, the text read back, and 1 for "the file was
 deleted":

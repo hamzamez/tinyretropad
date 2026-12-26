@@ -60,7 +60,8 @@ fn load(path ∈ String) (Int) where nulfree(path) {
             }
             ignore(handleapi.CloseHandle(h))
             ignore(print.print_int(got))
-            (put, ok) = fileapi.WriteFile(processenv.GetStdHandle(4294967285), b[0:got])
+            expect 'some(out) = processenv.GetStdHandle(4294967285) else "no standard output"
+            (put, ok) = fileapi.WriteFile(out, b[0:got])
             ignore(put)
             ignore(ok)
             got

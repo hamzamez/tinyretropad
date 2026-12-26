@@ -106,7 +106,10 @@ fn create(s ∈ State inout, h ∈ windef.HWND) () {
         }
         'none -> ()
     }
-    ignore(winuser.AppendMenuA(winuser.GetSystemMenu(h, 0), 0, menus.cmd_save, "&Save"))
+    case winuser.GetSystemMenu(h, 0) {
+        'some(system) -> ignore(winuser.AppendMenuA(system, 0, menus.cmd_save, "&Save"))
+        'none -> ()
+    }
     ignore(menus.create(h))
     s.bar := winuser.CreateWindowExA(static_edge, "STATIC", "", child_visible, 0, 0, 0, 0, 'some(h), 'none, 'none, 'none)
 }
@@ -127,7 +130,8 @@ characters unless told otherwise. `ExLimitText` raises that to nearly two billio
 
 **A Save item in the corner menu.** Every window has a *system menu*, the one that opens from its
 top-left corner or with Alt and Space. `GetSystemMenu` fetches it and `AppendMenuA` adds "&Save"
-to its end. This is a TinyRetroPad touch, kept in the translation.
+to its end. A window may have no system menu, so the answer is an `Option`: where there is none,
+nothing is added. This is a TinyRetroPad touch, kept in the translation.
 
 **The menu bar and the status bar.** `menus.create` builds the menus (lesson 4). The status bar is
 the plainest window there is: class `"STATIC"`, a rectangle that shows text, with a sunken edge.

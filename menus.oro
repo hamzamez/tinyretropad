@@ -62,20 +62,20 @@ fn fill(m ∈ windef.HMENU, items ∈ Array((Int, String))) (Bool) {
 
 // CreateNotepadMenus: the window's menu bar.
 pub fn create(w ∈ windef.HWND) (Bool) {
-    bar = winuser.CreateMenu()
-    file = winuser.CreatePopupMenu()
+    expect 'some(bar) = winuser.CreateMenu() else "no menu"
+    expect 'some(file) = winuser.CreatePopupMenu() else "no menu"
     ignore(fill(file, file_menu))
     ignore(winuser.AppendPopupA(bar, file, "&File"))
-    edit = winuser.CreatePopupMenu()
+    expect 'some(edit) = winuser.CreatePopupMenu() else "no menu"
     ignore(fill(edit, edit_menu))
     ignore(winuser.AppendPopupA(bar, edit, "&Edit"))
-    format = winuser.CreatePopupMenu()
+    expect 'some(format) = winuser.CreatePopupMenu() else "no menu"
     ignore(fill(format, format_menu))
     ignore(winuser.AppendPopupA(bar, format, "F&ormat"))
-    view = winuser.CreatePopupMenu()
+    expect 'some(view) = winuser.CreatePopupMenu() else "no menu"
     ignore(fill(view, view_menu))
     ignore(winuser.AppendPopupA(bar, view, "&View"))
-    help = winuser.CreatePopupMenu()
+    expect 'some(help) = winuser.CreatePopupMenu() else "no menu"
     ignore(fill(help, help_menu))
     ignore(winuser.AppendPopupA(bar, help, "&Help"))
     winuser.SetMenu(w, 'some(bar)) != 0
@@ -83,7 +83,7 @@ pub fn create(w ∈ windef.HWND) (Bool) {
 
 // ShowContextMenu: the editing commands at the cursor, the chosen one sent to w as a command.
 pub fn show_context(w ∈ windef.HWND) (Bool) {
-    m = winuser.CreatePopupMenu()
+    expect 'some(m) = winuser.CreatePopupMenu() else "no menu"
     ignore(fill(m, context_menu))
     at = winuser.GetMessagePos()
     r = winuser.TrackPopupMenu(m, 0, at & 65535, at >> 16, 0, w, 'none)
