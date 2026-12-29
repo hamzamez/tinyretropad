@@ -148,7 +148,7 @@ In this program each kind of handle is a set of its own: a window is a `windef.H
 function that wants one is refused another. And a call that can fail to produce a handle answers
 an `Option`: C's `CreateFileA` returns the number −1 when it cannot open the file, a value the
 programmer must remember to compare against, and here that answer is `'none`.
-([The book's chapter on calling C](https://hamzamez.github.io/Oroboros/25-c) derives this from
+([The book's chapter on calling C](https://hamzamez.github.io/Oroboros/27-c) derives this from
 the C declarations.)
 
 ## 6.3 Reading a file

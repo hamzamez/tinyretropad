@@ -82,7 +82,7 @@ The lessons explain Windows from nothing. They do not explain the language from 
 [the Oroboros book](https://hamzamez.github.io/Oroboros/)'s job, and each lesson links to the
 chapter that teaches what it leans on. If you have read none of the book, its
 [tour](https://hamzamez.github.io/Oroboros/01-tour) is enough to follow along, and the chapter on
-[calling C](https://hamzamez.github.io/Oroboros/25-c) is the one this tutorial continues.
+[calling C](https://hamzamez.github.io/Oroboros/27-c) is the one this tutorial continues.
 
 Six things from the language come up in every lesson, so here they are in one place:
 

@@ -118,9 +118,9 @@ two pieces that show no window are.
   [State](https://hamzamez.github.io/Oroboros/15-state),
   [Claims](https://hamzamez.github.io/Oroboros/18-claims),
   [Proofs](https://hamzamez.github.io/Oroboros/19-proofs),
-  [Memory](https://hamzamez.github.io/Oroboros/24-memory) and
-  [Calling C](https://hamzamez.github.io/Oroboros/25-c). The book's chapter on
-  [state machines](https://hamzamez.github.io/Oroboros/22-machines) is about exactly this
+  [Memory](https://hamzamez.github.io/Oroboros/26-memory) and
+  [Calling C](https://hamzamez.github.io/Oroboros/27-c). The book's chapter on
+  [state machines](https://hamzamez.github.io/Oroboros/23-machines) is about exactly this
   program's shape, a state and a step, and what can be proven of every message it will ever
   receive.
 - **Read the original.** [TinyRetroPad](https://github.com/plummersSoftwareLLC/TinyRetroPad) is
