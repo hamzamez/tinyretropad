@@ -265,8 +265,8 @@ the number negative, and `down` says that in one line.
 
 ### The loop that is not proven
 
-Lesson 0's build said *9 of 10 loop(s) proven terminating*. This is the tenth. The compiler
-proves that a loop ends wherever it can, and for the other nine it can: each counts through a
+Lesson 0's build said *8 of 9 loop(s) proven terminating*. This is the ninth. The compiler
+proves that a loop ends wherever it can, and for the other eight it can: each counts through a
 buffer or a menu. This one ends when Windows says the user has closed the window, and no
 compiler can prove a user will. It is the one loop in the program that is unproven because it is
 not supposed to stop.

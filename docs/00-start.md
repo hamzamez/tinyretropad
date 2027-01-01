@@ -66,11 +66,11 @@ worth reading once:
 <!-- build windows trp.oro -->
 ```
 note: oro-main: 19 operation(s) or conversion(s) in the unsigned word
-note: 25 of 25 integer operations bounded; 9 of 10 loop(s) proven terminating
+note: 24 of 24 integer operations bounded; 8 of 9 loop(s) proven terminating
 ```
 
-Every piece of arithmetic in the editor, all 25 operations, is proven to stay inside the machine's
-integers. Nine of its ten loops are proven to end. The tenth is the subject of lesson 1, and it is
+Every piece of arithmetic in the editor, all 24 operations, is proven to stay inside the machine's
+integers. Eight of its nine loops are proven to end. The ninth is the subject of lesson 1, and it is
 not supposed to.
 
 `oro build -target=windows32 -o trpad32.exe trp.oro` builds the 32-bit program from the same
