@@ -22,7 +22,7 @@ the address where the bytes start.
 That convention is the oldest trap in C. A buffer with no 0 in it is not a string, and a
 function handed one keeps reading, past the end of the buffer, into whatever memory comes next,
 until it meets a 0 by chance. (The book tells the story of the
-[1988 worm](https://hamzamez.github.io/Oroboros/10-text) that used a related mistake.)
+[1988 worm](https://hamzamez.github.io/Oroboros/text-under) that used a related mistake.)
 
 So every function in the editor that takes a path says, in its header, what makes it safe to
 hand to Windows:
@@ -356,7 +356,7 @@ The line `invariant 0 <= s && s <= i && i <= len(path)` is the loop telling the 
 stays true on every round. From it, the function's promise follows: `0 <= s && s <= e && e <=
 len(path)`. That promise is what lets the next function copy `path[s]` to `path[e - 1]` without
 a single bounds check at run time.
-([The book's chapter on claims](https://hamzamez.github.io/Oroboros/18-claims) is about
+([The book's chapter on facts](https://hamzamez.github.io/Oroboros/facts) is about
 invariants.)
 
 Notice the second stopping condition, `i >= len(path)`. TinyRetroPad's routine has only the
